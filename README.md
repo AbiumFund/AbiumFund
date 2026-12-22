@@ -80,7 +80,8 @@ The [developer page](https://abiumhub.ru/developers) covers the transfer format 
 
 - Transfers, the explorer, the web wallet and the macOS app are live.
 - Blocks of the main network are signed by a single validator of ours. We could stop the network, leave out transfers or rewrite recent blocks. We cannot move your ABM.
-- The [public testnet](https://abiumhub.ru/testnet) runs a newer version: a block needs more than 2/3 of the validators, and validators are added and removed [by their votes only](https://github.com/AbiumFund/abium-chain/blob/master/docs/protocol.md#votes-on-the-validator-set), without an administrator key.
+- Since 23 December 2026 validators are added and removed [by their votes only](https://github.com/AbiumFund/abium-chain/blob/master/docs/protocol.md#votes-on-the-validator-set), without an administrator key, and anyone can check every block with [a node of their own](https://github.com/AbiumFund/abium-chain/blob/master/docs/full-node.md#mainnet).
+- On the [public testnet](https://abiumhub.ru/testnet) four validators vote on every block, and a block needs more than 2/3 of them.
 - As long as all validators are ours, so are all votes. That is why we are looking for [independent validators](https://github.com/AbiumFund/abium-chain/blob/master/docs/validator.md): first on the testnet, then on the main network.
 - There has been no independent audit yet. The [package for auditors](https://github.com/AbiumFund/abium-chain/blob/master/docs/audit-scope.md) is ready.
 - There are no smart contracts, and there is no ABM token on other networks.
