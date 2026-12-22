@@ -31,7 +31,7 @@ Abium runs on its own node, written from scratch in Rust. It is not a fork and n
 | Addresses | `abm1…` with a checksum |
 | Consensus | Proof of Authority: one validator, run by the Abium team |
 | RPC | `https://abiumhub.ru/rpc` |
-| Testnet | Chain ID `7178`, BFT with four validators, all run by the Abium team. [Get test ABM](https://abiumhub.ru/testnet) |
+| Testnet | Chain ID `7178`, BFT with four validators, all run by the Abium team. [Get test ABM](https://abiumhub.ru/testnet). [Mining](https://github.com/AbiumFund/abium-chain/blob/master/docs/mining.md) is on, with test coins without value |
 | Code of the node | [abium-chain](https://github.com/AbiumFund/abium-chain), Apache 2.0 |
 
 <br>
