@@ -1,10 +1,11 @@
-// Abium network: addresses, keys and transfers in one small file.
+// Abium network: addresses, keys and transfers in one small file. Version 1.0.1
 // Dependencies: npm i @noble/hashes@1 @noble/curves@1 @scure/bip39@1
 import { blake3 } from '@noble/hashes/blake3';
 import { ed25519 } from '@noble/curves/ed25519';
 import { mnemonicToEntropy } from '@scure/bip39';
 import { wordlist } from '@scure/bip39/wordlists/english';
 
+export const VERSION = '1.0.1';
 export const RPC_URL = 'https://abiumhub.ru/rpc';
 export const CHAIN_ID = 7177;
 export const UNIT = 10n ** 18n; // 1 ABM

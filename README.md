@@ -29,8 +29,10 @@ Abium runs on its own node, written from scratch in Rust. It is not a fork and n
 | Fee | from 0.0001 ABM, rises with network load |
 | Cryptography | Ed25519 signatures, BLAKE3 hashes |
 | Addresses | `abm1…` with a checksum |
-| Consensus | Proof of Authority |
+| Consensus | Proof of Authority: one validator, run by the Abium team |
 | RPC | `https://abiumhub.ru/rpc` |
+| Testnet | Chain ID `7178`, BFT with four validators, all run by the Abium team. [Get test ABM](https://abiumhub.ru/testnet) |
+| Code of the node | [abium-chain](https://github.com/AbiumFund/abium-chain), Apache 2.0 |
 
 <br>
 
@@ -54,7 +56,7 @@ curl -s https://abiumhub.ru/rpc \
   -d '{"jsonrpc":"2.0","id":1,"method":"abm_status","params":[]}'
 ```
 
-Send a transfer from Node.js 20 or newer with [`abium.mjs`](abium.mjs), a single readable file:
+Send a transfer from Node.js 20 or newer with [`abium.mjs`](abium.mjs), a single readable file (version 1.0.1, SHA-256 `6890e50cb45b922044a7759727fe2bd9eaf57f56d15829ddc67a9f510ca500e5`):
 
 ```bash
 npm i @noble/hashes@1 @noble/curves@1 @scure/bip39@1
@@ -77,8 +79,12 @@ The [developer page](https://abiumhub.ru/developers) covers the transfer format 
 ## Where we are
 
 - Transfers, the explorer, the web wallet and the macOS app are live.
-- Blocks are signed by a single validator today.
-- There are no smart contracts and no public testnet yet.
+- Blocks of the main network are signed by a single validator of ours. We could stop the network, leave out transfers or rewrite recent blocks. We cannot move your ABM.
+- The [public testnet](https://abiumhub.ru/testnet) runs a newer version: a block needs more than 2/3 of the validators, and validators are added and removed [by their votes only](https://github.com/AbiumFund/abium-chain/blob/master/docs/protocol.md#votes-on-the-validator-set), without an administrator key.
+- As long as all validators are ours, so are all votes. That is why we are looking for [independent validators](https://github.com/AbiumFund/abium-chain/blob/master/docs/validator.md): first on the testnet, then on the main network.
+- There has been no independent audit yet. The [package for auditors](https://github.com/AbiumFund/abium-chain/blob/master/docs/audit-scope.md) is ready.
+- There are no smart contracts, and there is no ABM token on other networks.
+- Who holds how much and what we owe to users is on the [transparency page](https://abiumhub.ru/transparency). ABM promises no income.
 
 <br>
 
