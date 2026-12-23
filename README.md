@@ -56,7 +56,7 @@ curl -s https://abiumhub.ru/rpc \
   -d '{"jsonrpc":"2.0","id":1,"method":"abm_status","params":[]}'
 ```
 
-Send a transfer from Node.js 20 or newer with [`abium.mjs`](abium.mjs), a single readable file (version 1.0.1, SHA-256 `6890e50cb45b922044a7759727fe2bd9eaf57f56d15829ddc67a9f510ca500e5`):
+Send a transfer from Node.js 20 or newer with [`abium.mjs`](abium.mjs), a single readable file (version 1.0.2, SHA-256 `2c1764006419c37a1ac2cb4b9c79ba26fbccd51a1832289461db3c47962034cf`):
 
 ```bash
 npm i @noble/hashes@1 @noble/curves@1 @scure/bip39@1

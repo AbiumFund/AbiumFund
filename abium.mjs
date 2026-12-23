@@ -1,20 +1,17 @@
-// Abium network: addresses, keys and transfers in one small file. Version 1.0.1
-// Dependencies: npm i @noble/hashes@1 @noble/curves@1 @scure/bip39@1
 import { blake3 } from '@noble/hashes/blake3';
 import { ed25519 } from '@noble/curves/ed25519';
 import { mnemonicToEntropy } from '@scure/bip39';
 import { wordlist } from '@scure/bip39/wordlists/english';
 
-export const VERSION = '1.0.1';
+export const VERSION = '1.0.2';
 export const RPC_URL = 'https://abiumhub.ru/rpc';
 export const CHAIN_ID = 7177;
-export const UNIT = 10n ** 18n; // 1 ABM
+export const UNIT = 10n ** 18n;
 
 const ALPHABET = '023456789acdefghjklmnpqrstuvwxyz';
 const hash = (domain, data) => blake3(data, { context: `abium/v1/${domain}` });
 const hex = (bytes) => Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
 
-// ---- JSON-RPC ----
 export async function rpc(method, params = [], url = RPC_URL) {
   const res = await fetch(url, {
     method: 'POST',
@@ -26,7 +23,6 @@ export async function rpc(method, params = [], url = RPC_URL) {
   return result;
 }
 
-// ---- Addresses ----
 function base32(bytes) {
   let out = '', acc = 0, bits = 0;
   for (const b of bytes) {
@@ -54,13 +50,11 @@ export function parseAddress(address) {
   return id;
 }
 
-// ---- Keys ----
 export const newSecret = () => ed25519.utils.randomPrivateKey();
 export const publicKeyOf = (secret) => ed25519.getPublicKey(secret);
 export const secretFromPhrase = (phrase) => hash('wallet-seed', mnemonicToEntropy(phrase, wordlist));
 
-// ---- Transfers ----
-function uint(value, size) { // big-endian
+function uint(value, size) {
   const out = new Uint8Array(size);
   let v = BigInt(value);
   for (let i = size - 1; i >= 0; i--) { out[i] = Number(v & 0xffn); v >>= 8n; }
@@ -74,7 +68,6 @@ function varint(value) {
 }
 const concat = (...parts) => Uint8Array.from(parts.flatMap((p) => [...p]));
 
-// amount and fee are BigInt in the smallest units
 export function signTransfer(secret, { nonce, to, amount, fee, memo = '', chainId = CHAIN_ID, timestampMs = Date.now() }) {
   const note = new TextEncoder().encode(memo);
   if (note.length > 256) throw new Error('Memo is longer than 256 bytes');
@@ -92,5 +85,5 @@ export async function send(secret, to, amount, { memo = '', url = RPC_URL } = {}
   const tx = signTransfer(secret, {
     nonce: account.pendingNonce, to, amount, fee: BigInt(status.minFee), memo, chainId: status.chainId,
   });
-  return rpc('abm_sendTx', [tx.raw], url); // returns the transaction id
+  return rpc('abm_sendTx', [tx.raw], url);
 }
